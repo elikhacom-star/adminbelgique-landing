@@ -1001,7 +1001,7 @@ html, body {
   margin: 0;
   font-size: 1.8rem;
   line-height: 1;
-  animation: pointer-tap-side 1.3s infinite ease-in-out;
+  animation: pointer-bounce-horizontal 1.1s infinite ease-in-out;
   transform-origin: center bottom;
   will-change: transform;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
@@ -1028,10 +1028,11 @@ html, body {
   45% { transform: translateY(-4px) scale(1.12); }
   65% { transform: translateY(1px) scale(0.95); }
 }
-@keyframes pointer-tap-side {
-  0%, 100% { transform: translateY(-50%) translateX(-2px) scale(1); }
-  45% { transform: translateY(-50%) translateX(2px) scale(1.12); }
-  65% { transform: translateY(-50%) translateX(0) scale(0.95); }
+@keyframes pointer-bounce-horizontal {
+  0%, 100% { transform: translateY(-50%) translateX(-4px) scale(1); }
+  42% { transform: translateY(-50%) translateX(5px) scale(1.12); }
+  62% { transform: translateY(-50%) translateX(1px) scale(0.96); }
+  78% { transform: translateY(-50%) translateX(3px) scale(1.03); }
 }
 @keyframes cta-shimmer {
   0% { left: -100%; }
