@@ -227,6 +227,29 @@ p { margin: 0 0 1em; }
   gap: 1rem;
   margin-bottom: 2rem;
 }
+.cta-attention-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  position: relative;
+}
+.cta-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.65rem;
+  padding: .28rem .75rem;
+  border: 1px solid rgba(200, 169, 88, .8);
+  border-radius: 999px;
+  background: #fff8df;
+  color: #6e5310;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(110, 83, 16, .14);
+  animation: promo-badge-float 2.4s infinite ease-in-out;
+}
 .hero-trust {
   display: flex;
   justify-content: center;
@@ -1038,8 +1061,12 @@ html, body {
   0% { left: -100%; }
   45%, 100% { left: 150%; }
 }
+@keyframes promo-badge-float {
+  0%, 100% { transform: translateY(0); box-shadow: 0 3px 10px rgba(110, 83, 16, .14); }
+  50% { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(110, 83, 16, .24); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .btn-attention-hero, .btn-attention-hero::before, .btn-attention-header, .click-pointer {
+  .btn-attention-hero, .btn-attention-hero::before, .btn-attention-header, .click-pointer, .cta-promo-badge {
     animation: none !important;
   }
 }
