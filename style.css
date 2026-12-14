@@ -962,11 +962,13 @@ html, body {
 /* ===== Attention CTA : 🚀 Commencer Gratuitement ===== */
 .btn-attention-hero {
   position: relative;
+  isolation: isolate;
   overflow: visible;
   border: 2px solid #38bdf8;
   box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
   animation: cta-pulse-glow 2.2s infinite ease-in-out;
   max-width: 100%;
+  will-change: transform, box-shadow;
 }
 .btn-attention-hero::before {
   content: "";
@@ -978,17 +980,31 @@ html, body {
   background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
   animation: cta-shimmer 3.2s infinite ease-in-out;
   pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+.btn-attention-hero:hover,
+.btn-attention-hero:focus-visible {
+  animation-play-state: paused;
 }
 .btn-attention-header {
   position: relative;
   animation: cta-pulse-glow-sm 2.4s infinite ease-in-out;
+  will-change: box-shadow;
 }
 .click-pointer {
   display: inline-block;
-  margin-left: 0.45rem;
-  font-size: 1.25em;
+  position: absolute;
+  top: -1.55rem;
+  right: 0.6rem;
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1;
   animation: pointer-tap 1.3s infinite ease-in-out;
   transform-origin: center bottom;
+  will-change: transform;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  z-index: 2;
 }
 @keyframes cta-pulse-glow {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
@@ -1010,5 +1026,13 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .btn-attention-hero, .btn-attention-hero::before, .btn-attention-header, .click-pointer {
     animation: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .click-pointer {
+    top: -1.35rem;
+    right: 0.45rem;
+    font-size: 1.55rem;
   }
 }
